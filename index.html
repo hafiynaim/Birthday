@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sarah ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(135deg, #ffd6e0, #ffb6c1);
+        color: #fff;
+        text-align: center;
+        overflow-x: hidden;
+    }
+    header {
+        padding: 20px;
+        font-size: 2em;
+        color: #fff;
+        text-shadow: 2px 2px #ff69b4;
+    }
+    .photo {
+        margin: 20px auto;
+    }
+    .photo img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid #fff;
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.7);
+    }
+    .menu {
+        margin-top: 20px;
+    }
+    .menu button {
+        background-color: #ff69b4;
+        border: none;
+        padding: 12px 20px;
+        font-size: 1em;
+        color: #fff;
+        border-radius: 25px;
+        margin: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .menu button:hover {
+        background-color: #ff85c1;
+    }
+    .game-container {
+        display: none;
+        margin-top: 20px;
+        position: relative;
+        z-index: 10;
+    }
+    /* Whack-a-Heart */
+    .heart {
+        position: absolute;
+        font-size: 2em;
+        cursor: pointer;
+        user-select: none;
+    }
+    /* Memory game */
+    .memory-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 80px);
+        grid-gap: 10px;
+        justify-content: center;
+    }
+    .memory-card {
+        width: 80px;
+        height: 80px;
+        background: #fff;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2em;
+        cursor: pointer;
+        color: #ff69b4;
+        user-select: none;
+    }
+    /* Background effects */
+    canvas#confetti {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .flip-rectangle {
+  width: 200px;           /* narrower width */
+  height: 300px;          /* taller height */
+  perspective: 1000px;
+  margin: 20px auto;
+  cursor: pointer;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.flip-rectangle.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.flip-front img, .flip-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+
+
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<header>🎂 Happy Birthday my Princess, Siti Sarah Khadijah ❤️ 🎂</header>
+
+<div class="photo">
+    <!-- Replace 'sarah.jpg' with her actual photo file -->
+    <img src="sarah.jpg" alt="Sarah's Photo">
+</div>
+
+<p>Happy birthday, baby ❤️
+Every year you somehow get prettier, funnier, and even more impossible not to love. I don’t know how you do it. 🥹💖 I’m so lucky I get to call you mine. I hope today is filled with all the things that make you smile — cake, hugs, and maybe a little too much attention from me. 🫶
+Here’s to you, my favourite person in the whole world. 💐💌</p>
+
+<div class="menu">
+    <button onclick="showGame('whack')">💘 Whack-a-Heart</button>
+    <button onclick="showGame('memory')">🧠 Memory Game</button>
+</div>
+
+<!-- Whack-a-Heart Game -->
+<div id="whack" class="game-container">
+    <h3>Click the hearts before they disappear! 💕</h3>
+</div>
+
+<!-- Memory Game -->
+<div id="memory" class="game-container">
+    <h3>Find the matching pairs! 💖</h3>
+    <div class="memory-grid" id="memoryGrid"></div>
+</div>
+
+<!-- Birthday Flip Card -->
+<div class="flip-rectangle" onclick="this.classList.toggle('flipped')">
+  <div class="flip-inner">
+    <div class="flip-front">
+      <img src="1.png" alt="Front" />
+    </div>
+    <div class="flip-back">
+      <img src="2.png" alt="Back" />
+    </div>
+  </div>
+</div>
+
+<!-- Birthday Song (autoplay) -->
+<audio id="birthdaySong" autoplay loop>
+  <source src="happy_birthday.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+
+<script>
+// ===== Confetti Background =====
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+const hearts = [];
+for (let i = 0; i < 50; i++) {
+    hearts.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 15 + 10,
+        speed: Math.random() * 2 + 1
+    });
+}
+function drawHearts() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#ff69b4";
+    hearts.forEach(h => {
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.size, 0, Math.PI * 2);
+        ctx.fill();
+        h.y += h.speed;
+        if (h.y > canvas.height) {
+            h.y = -h.size;
+            h.x = Math.random() * canvas.width;
+        }
+    });
+    requestAnimationFrame(drawHearts);
+}
+drawHearts();
+
+// ===== Game Menu Logic =====
+function showGame(id) {
+    document.querySelectorAll('.game-container').forEach(div => div.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+    if (id === 'whack') startWhack();
+    if (id === 'memory') startMemory();
+}
+
+// ===== Whack-a-Heart =====
+function startWhack() {
+    const container = document.getElementById("whack");
+    container.innerHTML = '<h3>Click the hearts before they disappear! 💕</h3>';
+    let score = 0;
+    for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 80 + "%";
+        heart.style.top = Math.random() * 50 + "%";
+        heart.addEventListener("click", () => {
+            score++;
+            heart.remove();
+            if (score === 10) {
+                alert("Yay! You caught all hearts ❤️");
+            }
+        });
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+    }
+}
+
+// ===== Memory Game =====
+function startMemory() {
+    const grid = document.getElementById("memoryGrid");
+    grid.innerHTML = "";
+    const emojis = ["💖", "🎂", "🌸", "💍", "🍰", "🎁", "🥰", "💐"];
+    const cards = [...emojis, ...emojis].sort(() => 0.5 - Math.random());
+    let firstCard = null;
+    let lock = false;
+    cards.forEach(emoji => {
+        const card = document.createElement("div");
+        card.classList.add("memory-card");
+        card.dataset.emoji = emoji;
+        card.addEventListener("click", () => {
+            if (lock || card.textContent) return;
+            card.textContent = emoji;
+            if (!firstCard) {
+                firstCard = card;
+            } else {
+                if (firstCard.dataset.emoji === card.dataset.emoji) {
+                    firstCard = null;
+                } else {
+                    lock = true;
+                    setTimeout(() => {
+                        firstCard.textContent = "";
+                        card.textContent = "";
+                        firstCard = null;
+                        lock = false;
+                    }, 800);
+                }
+            }
+        });
+        grid.appendChild(card);
+    });
+}
+</script>
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  const song = document.getElementById('birthdaySong');
+  song.play().catch(() => {
+    document.body.addEventListener('click', () => song.play(), { once: true });
+  });
+});
+</script>
+
+</body>
+</html>
